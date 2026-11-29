@@ -1,3 +1,10 @@
+# 1. Fill feels the most ambiguous. I would want to know why the original data is flawed before rewriting it with new data.
+# 2. The comments make sense and explain the decisions well.
+# 3. The most important thing I noticed about the dataset after running describe that I didn't notice at first was that the data contained many negative values.
+# I had not been expecting there to be so many negative revenue values, but I understand now that this is due to returns.
+
+
+
 import pandas as pd
 
 print("---Exercise 1: Inspect---")
