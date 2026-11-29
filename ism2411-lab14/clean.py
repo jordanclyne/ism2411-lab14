@@ -1,0 +1,26 @@
+import pandas as pd
+
+print("---Exercise 1: Inspect---")
+df = pd.read_csv("data/messy_sales.csv")
+df.info()
+df.isnull().sum()
+
+# Each column has missing values. Customer ID has the greatest number of missing values (361).
+# Order Date is classified as a str when it should be a datetime. The data types of the columns are not appropriate for analysis. The column names are not descriptive and contain spaces. The data is messy and needs to be cleaned before analysis.
+# Column names include capital letters and spaces.
+
+print("---Exercise 2: Standardize Column Names---")
+df.columns = df.columns.str.lower().str.replace(" ", "_")
+print(list(df.columns))
+
+print("---Exercise 3: Handle Missing Values---")
+print(df.shape)
+df = df.dropna(subset = ["order_id", "order_date"])
+# Drops rows missing essential identifiers
+# Orders without ID or date cannot be analyzed.
+df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
+# Fills missing quantity_sold values with the mean of the column
+# Can only be done for quantity_sold because it is a numeric column.
+print(df.shape)
+print(df.isnull().sum())
+
