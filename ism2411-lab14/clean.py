@@ -24,3 +24,19 @@ df["quantity_sold"] = df["quantity_sold"].fillna(df["quantity_sold"].mean())
 print(df.shape)
 print(df.isnull().sum())
 
+print("Exercise 4: Fix Types---")
+df["order_date"] = pd.to_datetime(df["order_date"], errors = "coerce")
+print("NaT count in order_date:", df["order_date"].isna().sum())
+
+df["unit_price"] = (df["unit_price"].astype(str).str.replace("$", "", regex = False)
+                    .str.replace(",", "", regex = False).astype(float))
+
+df["quantity_sold"] = df["quantity_sold"].astype(int)
+df["revenue"] = (df["unit_price"] * df["quantity_sold"]).round(2)
+
+print(df.dtypes)
+
+print("---Exercise 5: Check Duplicates---")
+print(df.duplicated().sum())
+df = df.drop_duplicates()
+print(df.shape)
