@@ -40,3 +40,18 @@ print("---Exercise 5: Check Duplicates---")
 print(df.duplicated().sum())
 df = df.drop_duplicates()
 print(df.shape)
+
+print("---Exercise 6: Describe---")
+print(df.describe())
+# The minimum value is a very low negative number. This is likely because of a return.
+# One entry lists a quantity sold of 9999. This is likely a placeholder typed in data entry.
+# The maximum value is an absurdly high number. This is due to the quantity sold entry of 9999.
+df = df[df["quantity_sold"] != 9999]
+
+print("---Exercise 7: Save---")
+df.to_csv("data/clean_sales.csv", index=False)
+df_reloaded = pd.read_csv("data/clean_sales.csv")
+df_reloaded.info()
+
+df_clean = pd.read_csv("data/clean_sales.csv", parse_dates=["order_date"])
+df_clean.info()
